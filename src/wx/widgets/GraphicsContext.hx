@@ -2,6 +2,7 @@ package wx.widgets;
 
 import cpp.Pointer;
 import cpp.RawPointer;
+import cpp.Reference;
 
 @:include("wx/graphics.h")
 @:unreflective
@@ -17,9 +18,10 @@ extern class GraphicsContext extends GraphicsObject {
                                                     return Pointer.fromRaw(_new(window));
                                                 }
 
-    @:native("wxGraphicsContext::Create")       private static function _newFromDC(dc:RawPointer<WindowDC>):RawPointer<GraphicsContext>;
+    @:native("wxGraphicsContext::Create")       private static function _newFromDC(dc:Reference<WindowDC>):RawPointer<GraphicsContext>;
                                                 public static inline function createInstanceFromDC(dc:RawPointer<WindowDC>):Pointer<GraphicsContext> {
-                                                    return Pointer.fromRaw(_newFromDC(dc));
+                                                    var ptr:Pointer<WindowDC> = Pointer.fromRaw(dc);
+                                                    return Pointer.fromRaw(_newFromDC(ptr.ref));
                                                 }
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Instance functions
@@ -36,6 +38,7 @@ extern class GraphicsContext extends GraphicsObject {
     @:native("DrawBitmap")                      public function drawBitmap(bmp:Bitmap, x:Float, y:Float, width:Float, height:Float):Void;
     @:native("SetAntialiasMode")                public function setAntialiasMode(mode:AntialiasMode):Bool;
     @:native("SetInterpolationQuality")         public function setInterpolationQuality(mode:InterpolationQuality):Bool;
-    @:native("DrawRectangle")                   public function drawRectangle(x:Int, y:Int, width:Int, height:Int):Void;
+    @:native("DrawRectangle")                   public function drawRectangle(x:Float, y:Float, width:Float, height:Float):Void;
+    @:native("DrawEllipse")                     public function drawEllipse(x:Float, y:Float, width:Float, height:Float):Void;
 
 }

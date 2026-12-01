@@ -6,17 +6,25 @@ import wx.widgets.GraphicsPath in WxGraphicsPath;
 import wx.widgets.Font in WxFont;
 import wx.widgets.Colour in WxColour;
 import wx.widgets.WxString;
+import wx.widgets.WindowDC in WxWindowDC;
 
 class GraphicsContext extends GraphicsObject {
 
     @:access(hx.widgets.Window)
     public function new(window:Window = null, dc:WindowDC = null) {
-        if (window != null) {
+        if (dc != null) {
+            var dcRef:Pointer<WxWindowDC> = dc._ref.reinterpret();
+            if (dcRef != null) {
+                _ref = WxGraphicsContext.createInstanceFromDC(dcRef.raw).reinterpret();
+            }
+        } else if (window != null) {
             _ref = WxGraphicsContext.createInstance(Window.toRaw(window)).reinterpret();
         }
-        if (dc != null) {
-            _ref = WxGraphicsContext.createInstanceFromDC(dc._ref.rawCast()).reinterpret();
-        }
+    }
+
+    /** Returns false if the native context could not be created. */
+    public function isOk():Bool {
+        return _ref != null;
     }
 
     public function createPath():GraphicsPath {
@@ -54,8 +62,8 @@ class GraphicsContext extends GraphicsObject {
             }
 
         }
-        if (stroke) graphicscontextRef.ptr.strokePath(nativePath);
         if (fill) graphicscontextRef.ptr.fillPath(nativePath);
+        if (stroke) graphicscontextRef.ptr.strokePath(nativePath);
     }
 
     public function strokePath(path:GraphicsPath) {
@@ -89,8 +97,12 @@ class GraphicsContext extends GraphicsObject {
         graphicscontextRef.ptr.drawText(str, x, y);
     }
 
-    public function drawRectangle(x:Int, y:Int, width:Int, height:Int) {
+    public function drawRectangle(x:Float, y:Float, width:Float, height:Float) {
         graphicscontextRef.ptr.drawRectangle(x, y, width, height);
+    }
+
+    public function drawEllipse(x:Float, y:Float, width:Float, height:Float) {
+        graphicscontextRef.ptr.drawEllipse(x, y, width, height);
     }
 
     public function drawRoundedRectangle(x:Float, y:Float, width:Float, height:Float, radius:Float) {

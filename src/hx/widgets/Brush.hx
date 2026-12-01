@@ -7,9 +7,12 @@ import wx.widgets.Colour in WxColour;
 
 class Brush extends GDIObject {
 
-    public function new(colour:Int = 0x000000) {
+    /** Alpha is a byte (0–255), used when drawing with GraphicsContext. */
+    public function new(colour:Int = 0x000000, alpha:Int = 255) {
         _ref = WxBrush.createInstance().reinterpret();
-        this.colour = colour;
+        var temp = Colour.createRgbaPointer(colour, alpha);
+        brushRef.ptr.setColour(temp.ref);
+        temp.destroy();
     }
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////

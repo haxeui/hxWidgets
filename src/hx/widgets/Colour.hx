@@ -21,6 +21,13 @@ class Colour extends Object {
         return WxColour.createInstance(rgb);
     }
 
+    /** Creates a native colour from 0xRRGGBB and an alpha byte (0–255). */
+    public static function createRgbaPointer(rgb:Int, alpha:Int):Pointer<WxColour> {
+        var ptr = WxColour.createInstance(convertColor(rgb));
+        ptr.ptr.set((rgb >> 16) & 0xFF, (rgb >> 8) & 0xFF, rgb & 0xFF, alpha);
+        return ptr;
+    }
+
     public static function copy(ptr:Pointer<WxColour>):Colour {
         var c:Colour = new Colour(convertColor(ptr.ref.GetRGB()));
         return c;
