@@ -6,9 +6,12 @@ import wx.widgets.Colour in WxColour;
 
 class Pen extends GDIObject {
 
-    public function new(colour:Int = 0x000000, width:Int = 1) {
+    /** Alpha is a byte (0–255), used when drawing with GraphicsContext. */
+    public function new(colour:Int = 0x000000, width:Int = 1, alpha:Int = 255) {
         _ref = WxPen.createInstance().reinterpret();
-        this.colour = colour;
+        var temp = Colour.createRgbaPointer(colour, alpha);
+        penRef.ptr.setColour(temp.ref);
+        temp.destroy();
         this.width = width;
     }
 
